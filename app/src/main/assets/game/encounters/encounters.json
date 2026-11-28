@@ -31,7 +31,8 @@
           "isTargeted": false,
           "atbGauge": 0.15
         }
-      ]
+      ],
+      "environmentId": "blighted_village"
     },
     {
       "id": "forest_ambush",
@@ -76,7 +77,8 @@
           "isTargeted": false,
           "atbGauge": 0.3
         }
-      ]
+      ],
+      "environmentId": "sun_shrine"
     },
     {
       "id": "dungeon_descent",
@@ -121,7 +123,8 @@
           "isTargeted": false,
           "atbGauge": 0.2
         }
-      ]
+      ],
+      "environmentId": "foundation_crypt"
     },
     {
       "id": "castle_horde",
@@ -199,7 +202,8 @@
           "isTargeted": false,
           "atbGauge": 0.3
         }
-      ]
+      ],
+      "environmentId": "bell_chamber"
     },
     {
       "id": "cave_broodmother",
@@ -222,7 +226,8 @@
           "isTargeted": true,
           "atbGauge": 0.4
         }
-      ]
+      ],
+      "environmentId": "crystal_caverns"
     },
     {
       "id": "marsh_rescue",
@@ -267,7 +272,8 @@
           "isTargeted": false,
           "atbGauge": 0.2
         }
-      ]
+      ],
+      "environmentId": "drowned_fane"
     },
     {
       "id": "swamp_behemoth",
@@ -313,7 +319,8 @@
           "isTargeted": false,
           "atbGauge": 0.35
         }
-      ]
+      ],
+      "environmentId": "rotting_marsh"
     },
     {
       "id": "blight_trackers",
@@ -347,7 +354,8 @@
           "isTargeted": false,
           "atbGauge": 0.3
         }
-      ]
+      ],
+      "environmentId": "sun_shrine"
     },
     {
       "id": "ch3_sentinels",
@@ -381,7 +389,8 @@
           "isTargeted": false,
           "atbGauge": 0.35
         }
-      ]
+      ],
+      "environmentId": "crystal_caverns"
     },
     {
       "id": "ch7_mire_wyrm",
@@ -438,7 +447,8 @@
           "isTargeted": false,
           "atbGauge": 0.2
         }
-      ]
+      ],
+      "environmentId": "drowned_fane"
     },
     {
       "id": "ch8_executioner_ambush",
@@ -490,7 +500,8 @@
         "bannerText": "Zephyr Defects to the Fellowship!",
         "announcementText": "Zephyr turns his twin daggers against the Inquisition!",
         "afterEnemyActions": 1
-      }
+      },
+      "environmentId": "shadowed_crags"
     },
     {
       "id": "ch9_galahault_trial",
@@ -537,7 +548,8 @@
           "isTargeted": false,
           "atbGauge": 0.3
         }
-      ]
+      ],
+      "environmentId": "sun_mausoleum"
     },
     {
       "id": "ch10_broodmother_trial",
@@ -584,7 +596,8 @@
           "isTargeted": false,
           "atbGauge": 0.35
         }
-      ]
+      ],
+      "environmentId": "choir_grove"
     },
     {
       "id": "ch11_nocturne_trial",
@@ -631,7 +644,8 @@
           "isTargeted": false,
           "atbGauge": 0.3
         }
-      ]
+      ],
+      "environmentId": "obsidian_vaults"
     },
     {
       "id": "ch12_warmaster_ouros",
@@ -700,7 +714,8 @@
           "isTargeted": false,
           "atbGauge": 0.35
         }
-      ]
+      ],
+      "environmentId": "clockwork_belfry"
     },
     {
       "id": "ch13_commander_vaelor",
@@ -769,7 +784,8 @@
           "isTargeted": false,
           "atbGauge": 0.35
         }
-      ]
+      ],
+      "environmentId": "citadel_gates"
     },
     {
       "id": "ch14_abyssal_leviathan",
@@ -827,7 +843,8 @@
           "isTargeted": false,
           "atbGauge": 0.25
         }
-      ]
+      ],
+      "environmentId": "void_reservoir"
     },
     {
       "id": "ch15_archon_custodians",
@@ -885,7 +902,8 @@
           "isTargeted": false,
           "atbGauge": 0.2
         }
-      ]
+      ],
+      "environmentId": "celestial_stair"
     },
     {
       "id": "ch16_malakor_finale",
@@ -954,7 +972,8 @@
           "isTargeted": false,
           "atbGauge": 0.15
         }
-      ]
+      ],
+      "environmentId": "vestibule_echoes"
     },
     {
       "id": "ch9_penitent_gate",
@@ -1001,7 +1020,8 @@
           "isTargeted": false,
           "atbGauge": 0.3
         }
-      ]
+      ],
+      "environmentId": "sun_mausoleum"
     },
     {
       "id": "ch10_thicket_guardians",
@@ -1048,7 +1068,8 @@
           "isTargeted": false,
           "atbGauge": 0.3
         }
-      ]
+      ],
+      "environmentId": "choir_grove"
     },
     {
       "id": "ch11_gorge_stalkers",
@@ -1095,7 +1116,8 @@
           "isTargeted": false,
           "atbGauge": 0.25
         }
-      ]
+      ],
+      "environmentId": "shadowed_crags"
     },
     {
       "id": "ch11_archive_enforcers",
@@ -1153,7 +1175,8 @@
           "isTargeted": true,
           "atbGauge": 0.45
         }
-      ]
+      ],
+      "environmentId": "obsidian_vaults"
     },
     {
       "id": "ch12_automaton_patrol",
@@ -1200,7 +1223,8 @@
           "isTargeted": true,
           "atbGauge": 0.35
         }
-      ]
+      ],
+      "environmentId": "clockwork_belfry"
     },
     {
       "id": "ch13_plaza_legion",
@@ -1258,7 +1282,8 @@
           "isTargeted": false,
           "atbGauge": 0.3
         }
-      ]
+      ],
+      "environmentId": "citadel_gates"
     },
     {
       "id": "ch14_shallows_husks",
@@ -1305,7 +1330,8 @@
           "isTargeted": true,
           "atbGauge": 0.35
         }
-      ]
+      ],
+      "environmentId": "void_reservoir"
     },
     {
       "id": "ch14_trench_leeches",
@@ -1363,7 +1389,8 @@
           "isTargeted": false,
           "atbGauge": 0.25
         }
-      ]
+      ],
+      "environmentId": "umbral_trench"
     },
     {
       "id": "ch15_trial_gold",
@@ -1421,7 +1448,8 @@
           "isTargeted": true,
           "atbGauge": 0.35
         }
-      ]
+      ],
+      "environmentId": "celestial_stair"
     },
     {
       "id": "ch15_trial_grove",
@@ -1479,7 +1507,8 @@
           "isTargeted": false,
           "atbGauge": 0.3
         }
-      ]
+      ],
+      "environmentId": "celestial_stair"
     },
     {
       "id": "ch15_trial_shadow",
@@ -1537,7 +1566,8 @@
           "isTargeted": false,
           "atbGauge": 0.3
         }
-      ]
+      ],
+      "environmentId": "celestial_stair"
     },
     {
       "id": "ch16_nullifier_gate",
@@ -1595,7 +1625,8 @@
           "isTargeted": false,
           "atbGauge": 0.3
         }
-      ]
+      ],
+      "environmentId": "vestibule_echoes"
     },
     {
       "id": "ch16_mirror_gauntlet",
@@ -1664,7 +1695,8 @@
           "isTargeted": false,
           "atbGauge": 0.15
         }
-      ]
+      ],
+      "environmentId": "vestibule_echoes"
     }
   ]
 }

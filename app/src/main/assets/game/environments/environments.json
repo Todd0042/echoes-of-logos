@@ -1,90 +1,246 @@
 {
-  "_doc": "Battle environments catalog for the template engine. Defines visual assets, lore metadata, ambient lighting colors, and alias fallbacks for drop-in game environments.",
+  "_doc": "Battle environments catalog for echoes-of-logos. Generated from BATTLE_BACKGROUND_PROMPTS.md.",
   "environments": [
     {
-      "id": "castle",
-      "displayName": "The Training Grounds",
-      "icon": "\ud83c\udff0",
-      "loreLocation": "Grand Courtyard",
-      "subtitle": "Stone battlements, banners in the wind, training targets & banneret shields",
-      "ambientThemeColor": "#2196F3",
-      "backgroundAsset": "environments/castle.jpg",
-      "aliases": [
-        "courtyard",
-        "CASTLE",
-        "training_grounds"
-      ],
-      "overlayType": "CASTLE",
-      "artHorizon": 0.57,
-      "artHorizonPortrait": 0.55
-    },
-    {
-      "id": "cave",
-      "displayName": "The Crystal Cavern",
-      "icon": "\ud83d\udc8e",
-      "loreLocation": "Deep Chasm",
-      "subtitle": "Bioluminescent crystal clusters, echoing stalactites & subterranean mist",
+      "id": "blighted_village",
+      "displayName": "Whispering Pines",
+      "icon": "\ud83c\udf2b\ufe0f",
+      "loreLocation": "Blighted",
+      "subtitle": "A small pine village square at dawn, wrapped in eerie grey mist: thatched cottages along the back, a dry...",
       "ambientThemeColor": "#78909C",
-      "backgroundAsset": "environments/cave.jpg",
-      "aliases": [
-        "cavern",
-        "CAVE",
-        "crystal_cavern"
-      ],
-      "overlayType": "CAVE",
-      "artHorizon": 0.54,
+      "backgroundAsset": "environments/blighted_village.png",
+      "aliases": [],
+      "overlayType": "FOREST",
+      "artHorizon": 0.55,
       "artHorizonPortrait": 0.55
     },
     {
-      "id": "dungeon",
-      "displayName": "The Echo Hall",
-      "icon": "\ud83d\udddd\ufe0f",
-      "loreLocation": "Subterranean Vaults",
-      "subtitle": "Carved stone columns, iron braziers, runic inscriptions & ancient arches",
-      "ambientThemeColor": "#FF9800",
-      "backgroundAsset": "environments/dungeon.jpg",
+      "id": "sun_shrine",
+      "displayName": "The Sun Shrine Crossroads",
+      "icon": "\u2600\ufe0f",
+      "loreLocation": "The Sun Shrine Crossroads",
+      "subtitle": "A forest crossroads under towering ancient pines: a weathered stone sun shrine with a golden sun disc...",
+      "ambientThemeColor": "#FFB300",
+      "backgroundAsset": "environments/sun_shrine.png",
       "aliases": [
-        "vaults",
-        "DUNGEON",
-        "echo_hall"
-      ],
-      "overlayType": "DUNGEON",
-      "artHorizon": 0.56,
-      "artHorizonPortrait": 0.55
-    },
-    {
-      "id": "forest",
-      "displayName": "The Whispering Woods",
-      "icon": "\ud83c\udf32",
-      "loreLocation": "Verdant Canopy",
-      "subtitle": "Towering oaks, drifting spores, sunbeams through leaves & mossy roots",
-      "ambientThemeColor": "#4CAF50",
-      "backgroundAsset": "environments/forest.jpg",
-      "aliases": [
-        "woods",
+        "forest",
         "FOREST",
-        "whispering_woods"
+        "SUN_SHRINE"
       ],
       "overlayType": "FOREST",
-      "artHorizon": 0.53,
-      "artHorizonPortrait": 0.54
+      "artHorizon": 0.55,
+      "artHorizonPortrait": 0.55
     },
     {
-      "id": "swamp",
-      "displayName": "The Sunken Hollow",
-      "icon": "\ud83c\udf3f",
-      "loreLocation": "Marshlands",
-      "subtitle": "Murky waters, will-o'-the-wisps, weeping cypress & clinging fog",
-      "ambientThemeColor": "#8D6E63",
-      "backgroundAsset": "environments/swamp.jpg",
+      "id": "crystal_caverns",
+      "displayName": "The Whispering Caverns",
+      "icon": "\ud83d\udc8e",
+      "loreLocation": "The Whispering Caverns",
+      "subtitle": "A vast limestone cavern: bioluminescent azure crystals growing along the back walls, stalactites, a still...",
+      "ambientThemeColor": "#26C6DA",
+      "backgroundAsset": "environments/crystal_caverns.png",
       "aliases": [
-        "marsh",
+        "cave",
+        "CAVE",
+        "CRYSTAL_CAVERNS"
+      ],
+      "overlayType": "CAVE",
+      "artHorizon": 0.55,
+      "artHorizonPortrait": 0.55
+    },
+    {
+      "id": "foundation_crypt",
+      "displayName": "Crypt of the Foundation",
+      "icon": "\ud83d\udd6f\ufe0f",
+      "loreLocation": "Crypt of the Foundation",
+      "subtitle": "Ancient catacombs beneath a bell tower: mosaic pillars of chanting figures worn to abstract patterns,...",
+      "ambientThemeColor": "#8D6E63",
+      "backgroundAsset": "environments/foundation_crypt.png",
+      "aliases": [
+        "dungeon",
+        "DUNGEON",
+        "FOUNDATION_CRYPT"
+      ],
+      "overlayType": "DUNGEON",
+      "artHorizon": 0.55,
+      "artHorizonPortrait": 0.55
+    },
+    {
+      "id": "bell_chamber",
+      "displayName": "The Solaria Bell Chamber",
+      "icon": "\ud83d\udd14",
+      "loreLocation": "The Solaria Bell Chamber",
+      "subtitle": "A gothic bell tower chamber above the clouds: a colossal bronze bell hanging under open pointed arches...",
+      "ambientThemeColor": "#42A5F5",
+      "backgroundAsset": "environments/bell_chamber.png",
+      "aliases": [
+        "castle",
+        "CASTLE",
+        "BELL_CHAMBER"
+      ],
+      "overlayType": "CASTLE",
+      "artHorizon": 0.55,
+      "artHorizonPortrait": 0.55
+    },
+    {
+      "id": "rotting_marsh",
+      "displayName": "The Rotting Marsh",
+      "icon": "\ud83c\udf3f",
+      "loreLocation": "The Rotting Marsh",
+      "subtitle": "A black mire under thick emerald mist: gnarled roots and twisted willows along the back, sickly glowing...",
+      "ambientThemeColor": "#558B2F",
+      "backgroundAsset": "environments/rotting_marsh.png",
+      "aliases": [
+        "swamp",
         "SWAMP",
-        "sunken_hollow"
+        "ROTTING_MARSH"
       ],
       "overlayType": "SWAMP",
-      "artHorizon": 0.58,
-      "artHorizonPortrait": 0.56
+      "artHorizon": 0.55,
+      "artHorizonPortrait": 0.55
+    },
+    {
+      "id": "drowned_fane",
+      "displayName": "The Drowned Fane & Sunken Catacombs",
+      "icon": "\ud83c\udf0a",
+      "loreLocation": "The Drowned Fane & Sunken Catacombs",
+      "subtitle": "A flooded gothic temple courtyard: sunken pointed-arch pillars rising from murky emerald water along the...",
+      "ambientThemeColor": "#00897B",
+      "backgroundAsset": "environments/drowned_fane.png",
+      "aliases": [],
+      "overlayType": "SWAMP",
+      "artHorizon": 0.55,
+      "artHorizonPortrait": 0.55
+    },
+    {
+      "id": "shadowed_crags",
+      "displayName": "The Shadowed Crags & The Blind Gorge",
+      "icon": "\ud83e\udea8",
+      "loreLocation": "The Shadowed Crags & The Blind Gorge",
+      "subtitle": "A cold canyon of razor black obsidian crags shrouded in purple mountain mist: sheer cliffs along the back,...",
+      "ambientThemeColor": "#7E57C2",
+      "backgroundAsset": "environments/shadowed_crags.png",
+      "aliases": [],
+      "overlayType": "CAVE",
+      "artHorizon": 0.55,
+      "artHorizonPortrait": 0.55
+    },
+    {
+      "id": "sun_mausoleum",
+      "displayName": "The Mausoleum of the Sun",
+      "icon": "\ud83c\udfdb\ufe0f",
+      "loreLocation": "The Mausoleum of the Sun",
+      "subtitle": "A great mausoleum: shattered marble knight statues (broken, faceless) along the back beneath torn golden...",
+      "ambientThemeColor": "#FFCA28",
+      "backgroundAsset": "environments/sun_mausoleum.png",
+      "aliases": [],
+      "overlayType": "DUNGEON",
+      "artHorizon": 0.55,
+      "artHorizonPortrait": 0.55
+    },
+    {
+      "id": "choir_grove",
+      "displayName": "The Emerald Choir Grove",
+      "icon": "\ud83c\udf32",
+      "loreLocation": "The Emerald Choir Grove",
+      "subtitle": "A sacred grove where tree-spirits stand petrified as dryad-shaped wood and stone (no faces), circling a...",
+      "ambientThemeColor": "#66BB6A",
+      "backgroundAsset": "environments/choir_grove.png",
+      "aliases": [],
+      "overlayType": "SWAMP",
+      "artHorizon": 0.55,
+      "artHorizonPortrait": 0.55
+    },
+    {
+      "id": "obsidian_vaults",
+      "displayName": "The Obsidian Vaults of the Black Guild",
+      "icon": "\ud83d\udddd\ufe0f",
+      "loreLocation": "The Obsidian Vaults of the Black Guild",
+      "subtitle": "A subterranean guild reliquary: black stone shelves of lead-sealed jars and heavy ledgers along the back,...",
+      "ambientThemeColor": "#4E342E",
+      "backgroundAsset": "environments/obsidian_vaults.png",
+      "aliases": [],
+      "overlayType": "DUNGEON",
+      "artHorizon": 0.55,
+      "artHorizonPortrait": 0.55
+    },
+    {
+      "id": "clockwork_belfry",
+      "displayName": "The Clockwork Bastion of Ouros",
+      "icon": "\u2699\ufe0f",
+      "loreLocation": "The Clockwork Bastion of Ouros",
+      "subtitle": "A towering iron belfry full of colossal brass cogs and steam pipes along the back, a catwalk, a furnace...",
+      "ambientThemeColor": "#BF8F00",
+      "backgroundAsset": "environments/clockwork_belfry.png",
+      "aliases": [],
+      "overlayType": "CASTLE",
+      "artHorizon": 0.55,
+      "artHorizonPortrait": 0.55
+    },
+    {
+      "id": "citadel_gates",
+      "displayName": "The Silent Citadel Gates & Pilgrim's Plaza",
+      "icon": "\ud83c\udff0",
+      "loreLocation": "The Silent Citadel Gates & Pilgrim's Plaza",
+      "subtitle": "A monolithic citadel of black glass battlements along the back, a gatehouse, banners of a mute sovereign...",
+      "ambientThemeColor": "#37474F",
+      "backgroundAsset": "environments/citadel_gates.png",
+      "aliases": [],
+      "overlayType": "CASTLE",
+      "artHorizon": 0.55,
+      "artHorizonPortrait": 0.55
+    },
+    {
+      "id": "void_reservoir",
+      "displayName": "The Void Reservoir",
+      "icon": "\ud83c\udf0c",
+      "loreLocation": "The Void Reservoir",
+      "subtitle": "A cosmic lake of liquid silence high above the clouds: a mirror-still black-violet lake along the back...",
+      "ambientThemeColor": "#283593",
+      "backgroundAsset": "environments/void_reservoir.png",
+      "aliases": [],
+      "overlayType": "SWAMP",
+      "artHorizon": 0.55,
+      "artHorizonPortrait": 0.55
+    },
+    {
+      "id": "umbral_trench",
+      "displayName": "The Umbral Trench",
+      "icon": "\ud83c\udf11",
+      "loreLocation": "The Umbral Trench",
+      "subtitle": "A buried chamber at the bottom of a deep trench: walls of silt and old stone along the back, faint glowing...",
+      "ambientThemeColor": "#1A237E",
+      "backgroundAsset": "environments/umbral_trench.png",
+      "aliases": [],
+      "overlayType": "CAVE",
+      "artHorizon": 0.55,
+      "artHorizonPortrait": 0.55
+    },
+    {
+      "id": "celestial_stair",
+      "displayName": "The Celestial Ribbon Stair",
+      "icon": "\u2728",
+      "loreLocation": "The Celestial Ribbon Stair",
+      "subtitle": "A ribbon staircase of crystallised harmonic light rising through the aurora along the back, three great...",
+      "ambientThemeColor": "#B39DDB",
+      "backgroundAsset": "environments/celestial_stair.png",
+      "aliases": [],
+      "overlayType": "CASTLE",
+      "artHorizon": 0.55,
+      "artHorizonPortrait": 0.55
+    },
+    {
+      "id": "vestibule_echoes",
+      "displayName": "The Vestibule of Echoes",
+      "icon": "\ud83d\udd2e",
+      "loreLocation": "The Vestibule of Echoes",
+      "subtitle": "The final sanctum: four tall pillars of glass in a ring along the back, each holding a trapped glow of...",
+      "ambientThemeColor": "#E0E0E0",
+      "backgroundAsset": "environments/vestibule_echoes.png",
+      "aliases": [],
+      "overlayType": "DUNGEON",
+      "artHorizon": 0.55,
+      "artHorizonPortrait": 0.55
     }
   ]
 }

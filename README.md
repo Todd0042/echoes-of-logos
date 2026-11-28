@@ -356,8 +356,8 @@ echoes-of-logos/
 │       │   ├── assets/
 │       │   │   ├── game/                 # All game content (see section 2)
 │       │   │   ├── portraits/            # Character portraits
-│       │   │   ├── story/                # Story scene backgrounds
-│       │   │   ├── environments/         # Battle backgrounds
+│       │   │   ├── story/                # 25 story scene backgrounds in .jpg, _p.jpg, and _s.jpg (75 images)
+│       │   │   ├── environments/         # 17 battle backgrounds in .png, _p.png, and _s.png (51 images)
 │       │   │   └── audio/                # Music
 │       │   ├── java/com/voicerpg/engine/ # Engine code (synced, read-only)
 │       │   └── res/                      # App icon and Android resources
