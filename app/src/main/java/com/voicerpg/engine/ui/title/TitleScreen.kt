@@ -135,6 +135,8 @@ fun TitleScreen(
     var showSlotArchivesDialog by remember { mutableStateOf(false) }
     var showStoryModePromptDialog by remember { mutableStateOf(false) }
     var showStoryModeTrackDialog by remember { mutableStateOf(false) }
+    // Where picking a character picks the campaign, the character screen is the only question.
+    val asksForTrack = manifest.campaignTracks.size > 1 && !manifest.isPresetSelect
     var slotDialogIsNewGameMode by remember { mutableStateOf(false) }
 
     val configuration = androidx.compose.ui.platform.LocalConfiguration.current
@@ -437,7 +439,7 @@ fun TitleScreen(
                     onClick = {
                         if (storyModeSummary != null) {
                             showStoryModePromptDialog = true
-                        } else if (manifest.campaignTracks.size > 1) {
+                        } else if (asksForTrack) {
                             showStoryModeTrackDialog = true
                         } else {
                             onPureStoryMode(true, null)
@@ -812,7 +814,7 @@ fun TitleScreen(
                         Button(
                             onClick = {
                                 showStoryModePromptDialog = false
-                                if (manifest.campaignTracks.size > 1) {
+                                if (asksForTrack) {
                                     showStoryModeTrackDialog = true
                                 } else {
                                     onPureStoryMode(true, null)
@@ -855,7 +857,7 @@ fun TitleScreen(
         }
 
         // Multi-Track Campaign Selector Dialog (Data-driven for games with multiple storylines)
-        if (showStoryModeTrackDialog && manifest.campaignTracks.size > 1) {
+        if (showStoryModeTrackDialog && asksForTrack) {
             Dialog(onDismissRequest = { showStoryModeTrackDialog = false }) {
                 Box(
                     modifier = Modifier
