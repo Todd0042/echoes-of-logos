@@ -40,7 +40,37 @@ object StoryRouteWalker {
         val player: PlayerCustomization,
         val partyStats: List<SavedCharacterStats>,
         /** Position along the route, 0 (start) .. 1 (end). */
-        val progress: Float
+        val progress: Float,
+        /**
+         * The nodes the story entered since the previous fight on the route, this fight's node last: replayed with
+         * [partyEntering] they give the party as the game has it when this fight starts.
+         */
+        val entered: List<EnteredNode> = emptyList(),
+        /** The player as the route's new game starts (its class before any story assignment). */
+        val newGamePlayer: PlayerCustomization = player
+    ) {
+        /**
+         * The party as this fight starts, given the party the previous fight left ([PartyProgression.afterBattle]),
+         * or null for the route's first fight (a new game's party). The game's own between-fight steps: a class
+         * assigned, a rest, companions joining.
+         */
+        fun partyEntering(previous: List<SavedCharacterStats>?): List<SavedCharacterStats> {
+            var stats = previous ?: listOf(newGamePlayer.newGameHeroStats())
+            entered.forEach { e ->
+                e.classIds.forEach { id -> stats = PartyProgression.assignClass(stats, GameContent.classById(id)) }
+                if (!e.isNewGameStart) stats = PartyProgression.onEnterNode(stats, e.node, e.flags)
+            }
+            return stats
+        }
+    }
+
+    /** A node the story entered: its flags once entered, and any class assigned on the way in (a choice, the node). */
+    data class EnteredNode(
+        val node: DialogueNode,
+        val flags: Map<String, Boolean>,
+        val classIds: List<String>,
+        /** A new game's first node: the game doesn't run its entry (rest, recruits) when it starts there. */
+        val isNewGameStart: Boolean = false
     )
 
     /**
@@ -67,11 +97,20 @@ object StoryRouteWalker {
     fun battlesOn(route: RouteSpec): List<RouteBattle> {
         val walked = walk(route.player, emptyMap(), stopAtNodeId = null, routeFlagOverride = route.routeFlag)
         val total = walked.size.coerceAtLeast(1)
-        return walked.mapIndexedNotNull { i, step ->
-            val encounterId = step.node.triggerBattleEncounterId ?: return@mapIndexedNotNull null
+        val battles = mutableListOf<RouteBattle>()
+        val seen = mutableSetOf<String>()
+        var since = mutableListOf<EnteredNode>()
+        walked.forEachIndexed { i, step ->
+            since += EnteredNode(step.node, step.flags, step.classIds, isNewGameStart = i == 0)
+            val encounterId = step.node.triggerBattleEncounterId ?: return@forEachIndexed
+            // A fight met again later on the route is played once; the nodes before it still count for the next.
+            if (!seen.add(encounterId)) return@forEachIndexed
             val player = route.player.copy(heroClassId = step.heroClassId ?: route.player.heroClassId)
-            RouteBattle(encounterId, step.node.id, step.flags, player, buildPartyStats(player, step.flags), i.toFloat() / (total - 1).coerceAtLeast(1))
-        }.distinctBy { it.encounterId }
+            battles += RouteBattle(encounterId, step.node.id, step.flags, player, buildPartyStats(player, step.flags),
+                i.toFloat() / (total - 1).coerceAtLeast(1), since.toList(), route.player)
+            since = mutableListOf()
+        }
+        return battles
     }
 
     fun startNodeFor(player: PlayerCustomization): DialogueNode {
@@ -183,7 +222,9 @@ object StoryRouteWalker {
         val decisionsMade: List<String>,
         val defeatedEncounters: List<String>,
         /** A hero class a story choice assigned on the way (e.g. a department), if any. */
-        val heroClassId: String? = null
+        val heroClassId: String? = null,
+        /** Classes assigned on the way into this node: by the choice that led here, then by the node itself. */
+        val classIds: List<String> = emptyList()
     )
 
     private fun walk(
@@ -206,6 +247,7 @@ object StoryRouteWalker {
         val visitCounts = mutableMapOf<String, Int>()
         val steps = mutableListOf<WalkStep>()
         var assignedClass: String? = null
+        var pendingChoiceClass: String? = null
 
         var node: DialogueNode? = start
         var count = 0
@@ -218,6 +260,9 @@ object StoryRouteWalker {
             node.setFlagOnEnter?.let { flags[it] = true }
             visited += node.id
             node.triggerBattleEncounterId?.let { defeated += it }
+            val classIds = listOfNotNull(pendingChoiceClass, node.assignHeroClassId?.takeIf { it.isNotBlank() })
+            pendingChoiceClass = null
+            node.assignHeroClassId?.takeIf { it.isNotBlank() }?.let { assignedClass = it }
 
             steps += WalkStep(
                 scene = currentScene,
@@ -226,7 +271,8 @@ object StoryRouteWalker {
                 visitedNodeIds = visited.toSet(),
                 decisionsMade = decisions.toList(),
                 defeatedEncounters = defeated.toList(),
-                heroClassId = assignedClass
+                heroClassId = assignedClass,
+                classIds = classIds
             )
             if (stopAtNodeId != null && node.id == stopAtNodeId) break
 
@@ -244,18 +290,34 @@ object StoryRouteWalker {
                 val routeChoice = if (prefix.isNotBlank() && chosenRouteFlag != null) eligible.firstOrNull { it.completionFlag == chosenRouteFlag } else null
                 // A branch into a battle not fought yet comes first (a player can take every fight a hub offers before
                 // finishing it; the balance simulator must see them all), then the hub's unfinished options.
-                fun leadsToNewBattle(c: com.voicerpg.engine.model.DialogueChoice): Boolean {
+                fun newBattleVia(c: com.voicerpg.engine.model.DialogueChoice): String? {
+                    var id: String? = c.nextNodeId
+                    repeat(6) {
+                        val n = GameContent.nodes[id] ?: return null
+                        n.triggerBattleEncounterId?.let { return it.takeIf { e -> e !in defeated } }
+                        if (n.choices.isNotEmpty()) return null
+                        id = n.nextNodeIdFor(flags)
+                    }
+                    return null
+                }
+                fun isBoss(encounterId: String) = GameContent.encounterById(encounterId)?.enemies?.any { it.isBoss } == true
+                // A rest the hub offers and the party hasn't taken (healPartyOnEnter on the way, before any fight).
+                fun restsVia(c: com.voicerpg.engine.model.DialogueChoice): Boolean {
+                    if (c.completionFlag != null && flags[c.completionFlag] == true) return false
                     var id: String? = c.nextNodeId
                     repeat(6) {
                         val n = GameContent.nodes[id] ?: return false
-                        n.triggerBattleEncounterId?.let { return it !in defeated }
-                        if (n.choices.isNotEmpty()) return false
+                        if (n.healPartyOnEnter != null) return true
+                        if (n.triggerBattleEncounterId != null || n.choices.isNotEmpty()) return false
                         id = n.nextNodeIdFor(flags)
                     }
                     return false
                 }
+                // As a sensible player takes a hub: its ordinary fights, then a rest, then its boss.
                 val picked = routeChoice
-                    ?: eligible.firstOrNull(::leadsToNewBattle)
+                    ?: eligible.firstOrNull { c -> newBattleVia(c)?.let { !isBoss(it) } == true }
+                    ?: eligible.firstOrNull(::restsVia)
+                    ?: eligible.firstOrNull { newBattleVia(it) != null }
                     ?: eligible.firstOrNull { it.completionFlag != null && flags[it.completionFlag] != true && (prefix.isBlank() || !it.completionFlag.startsWith(prefix)) }
                     ?: eligible.firstOrNull()
                 if (picked == null) {
@@ -265,7 +327,7 @@ object StoryRouteWalker {
                 }
                 decisions += picked.id
                 picked.completionFlag?.let { flags[it] = true }
-                picked.assignHeroClassId?.takeIf { it.isNotBlank() }?.let { assignedClass = it }
+                picked.assignHeroClassId?.takeIf { it.isNotBlank() }?.let { assignedClass = it; pendingChoiceClass = it }
                 node = GameContent.nodes[picked.nextNodeId]
                 continue
             }

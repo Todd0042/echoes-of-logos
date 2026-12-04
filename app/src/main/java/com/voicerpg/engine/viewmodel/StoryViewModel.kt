@@ -1103,18 +1103,7 @@ class StoryViewModel(
                 heroClass.portraitAsset ?: _state.value.player.customPortraitAsset
             }
         )
-        val updatedPartyStats = _state.value.partyStats.map { stat ->
-            if (stat.id == "hero") {
-                stat.copy(
-                    loreClass = heroClass.title,
-                    currentHp = heroClass.startingHp,
-                    maxHp = heroClass.startingHp,
-                    currentMp = heroClass.startingMp,
-                    maxMp = heroClass.startingMp,
-                    speed = heroClass.startingSpeed
-                )
-            } else stat
-        }
+        val updatedPartyStats = com.voicerpg.engine.story.PartyProgression.assignClass(_state.value.partyStats, heroClass)
         _state.value = _state.value.copy(
             player = updatedPlayer,
             partyStats = updatedPartyStats
@@ -1165,43 +1154,9 @@ class StoryViewModel(
             assignHeroClass(effectiveNode.assignHeroClassId)
         }
 
-        var updatedPartyStats = _state.value.partyStats
-
-        // Data-driven party rest: nodes declare healPartyOnEnter = "half" | "full".
-        when (effectiveNode.healPartyOnEnter?.lowercase()) {
-            "full" -> {
-                updatedPartyStats = updatedPartyStats.map { member ->
-                    if (member.currentHp <= 0) {
-                        member.copy(currentHp = member.maxHp / 2, currentMp = member.maxMp / 2)
-                    } else {
-                        member.copy(currentHp = member.maxHp, currentMp = member.maxMp)
-                    }
-                }
-            }
-            "half" -> {
-                // Ordinary rest: recover HALF of missing HP/MP (attrition keeps healing
-                // and caution meaningful); a fallen comrade is revived at half vitals.
-                updatedPartyStats = updatedPartyStats.map { member ->
-                    val missingHp = (member.maxHp - member.currentHp).coerceAtLeast(0)
-                    val missingMp = (member.maxMp - member.currentMp).coerceAtLeast(0)
-                    member.copy(
-                        currentHp = if (member.currentHp <= 0) member.maxHp / 2 else (member.currentHp + missingHp / 2).coerceAtMost(member.maxHp),
-                        currentMp = if (member.currentMp <= 0) member.maxMp / 2 else (member.currentMp + missingMp / 2).coerceAtMost(member.maxMp)
-                    )
-                }
-            }
-        }
-
-        // Data-driven companion recruitment: any character file declaring joinWhenFlag
-        // joins the party automatically once that narrative flag is set.
-        for (character in GameContent.characters.values) {
-            val joinFlag = character.joinWhenFlag
-            if (joinFlag != null && updatedFlags[joinFlag] == true &&
-                character.combat != null && updatedPartyStats.none { it.id == character.id }
-            ) {
-                character.toSavedStats()?.let { updatedPartyStats = updatedPartyStats + it }
-            }
-        }
+        // Data-driven party rest (healPartyOnEnter = "half" | "full") and companion recruitment (joinWhenFlag); the
+        // balance simulator plays the same PartyProgression.
+        val updatedPartyStats = com.voicerpg.engine.story.PartyProgression.onEnterNode(_state.value.partyStats, effectiveNode, updatedFlags)
 
         // Spells come from the story (SpellKit): announce what the party already in it learned on this node. A
         // fighter joining here arrives knowing what the story has passed, without an announcement per spell.
@@ -1403,18 +1358,7 @@ class StoryViewModel(
     }
 
     fun updatePartyStatsFromCombat(updatedParty: List<PartyMember>) {
-        val mappedStats = updatedParty.map { member ->
-            SavedCharacterStats(
-                id = member.id,
-                name = member.name,
-                loreClass = member.loreClass,
-                currentHp = member.currentHp,
-                maxHp = member.maxHp,
-                currentMp = member.currentMp,
-                maxMp = member.maxMp,
-                speed = member.speed
-            )
-        }
+        val mappedStats = com.voicerpg.engine.story.PartyProgression.afterBattle(updatedParty)
         _state.value = _state.value.copy(partyStats = mappedStats)
         persistCurrentState()
     }

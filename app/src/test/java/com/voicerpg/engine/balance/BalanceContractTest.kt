@@ -12,8 +12,10 @@ import java.util.Locale
  * Contract test (the game's own content): its story fights get harder as the story goes on, effort matters both
  * ways, nothing loops, every spell earns its place and Pure Story Mode always wins (plan E10).
  *
- * Every fight on every route (each campaign track, department or hero class) is played by [BattleSimulator] with
- * the party, stats and spells the story has given them at that point:
+ * Every route (each campaign track, department or hero class) is played start to finish by each player below, the
+ * way the game plays it (RouteChain): a fight starts with the HP the last one left, after the story's rests and
+ * recruits on the way; the bestiary carries; a loss is retried from the same state. Safety margin is judged on the
+ * HP the party walks in with.
  *  - a SENSIBLE player at the game's balance point (`balanceResonance`, x1.5 by default), three seeds: the targets;
  *  - the same player at x1.1 (lazy) and x1.8 (bold), and a SPAM player at the balance point: effort matters;
  *  - Pure Story Mode (FASTEST at x1.8): it must win every fight.
@@ -25,6 +27,8 @@ class BalanceContractTest {
 
     data class Row(
         val route: String, val encounterId: String, val kind: Kind,
+        /** The party's HP walking in, as a share of its maximum (the sensible player, damage carried). */
+        val hpIn: Float,
         val rounds: Int, val margin: Float, val winRate: Float, val support: Float,
         val lazyWon: Boolean, val lazyMargin: Float, val boldWon: Boolean, val boldMargin: Float,
         val spamRounds: Int, val spamWon: Boolean, val storyModeWon: Boolean, val stuck: Boolean,
@@ -41,17 +45,23 @@ class BalanceContractTest {
         val usedByRoute = mutableMapOf<String, MutableSet<String>>()
         val kitByRoute = mutableMapOf<String, MutableSet<String>>()
 
-        for (fight in BalanceTargets.routeFights()) {
-            run {
-                val setup = fight.setup
+        // Each player plays the whole route as the game does (RouteChain): damage, rests and the bestiary carry.
+        for ((route, fights) in BalanceTargets.routeFights().groupBy { it.route }) {
+            val sensibleRuns = (1..3).map { RouteChain.play(fights, AutoPolicy.SENSIBLE, at, seed = it) }
+            val lazyRun = RouteChain.play(fights, AutoPolicy.SENSIBLE, 1.1f, seed = 7)
+            val boldRun = RouteChain.play(fights, AutoPolicy.SENSIBLE, 1.8f, seed = 7)
+            val spamRun = RouteChain.play(fights, AutoPolicy.SPAM, at, seed = 7)
+            val storyRun = RouteChain.play(fights, AutoPolicy.FASTEST, 1.8f, seed = 7)
+            fights.forEachIndexed { i, fight ->
+                val setup = sensibleRuns[0][i].setup
                 val kind = fight.kind
-                val route = fight.route
                 val b = fight
-                val sensible = (1..3).map { BattleSimulator.run(setup, AutoPolicy.SENSIBLE, at, seed = it) }
-                val lazy = BattleSimulator.run(setup, AutoPolicy.SENSIBLE, 1.1f, seed = 7)
-                val bold = BattleSimulator.run(setup, AutoPolicy.SENSIBLE, 1.8f, seed = 7)
-                val spam = BattleSimulator.run(setup, AutoPolicy.SPAM, at, seed = 7)
-                val story = BattleSimulator.run(setup, AutoPolicy.FASTEST, 1.8f, seed = 7)
+                val sensible = sensibleRuns.map { it[i].first }
+                val lazy = lazyRun[i].first
+                val bold = boldRun[i].first
+                val spam = spamRun[i].first
+                val story = storyRun[i].first
+                val hpIn = sensible.map { it.partyStartHp.toFloat() / it.partyMaxHp.coerceAtLeast(1) }.sorted()[1]
 
                 val wins = sensible.filter { it.won }
                 val rounds = (wins.ifEmpty { sensible }).map { it.rounds }.sorted()[(wins.ifEmpty { sensible }).size / 2]
@@ -81,7 +91,7 @@ class BalanceContractTest {
                 val attacksUsed = sensible.flatMap { it.spellsUsed }.distinct().mapNotNull { GameContent.spellById(it) }.count { it.basePower > 0 && !it.isHeal && !it.isGuard }
                 if (late && attacksUsed >= 2 && spam.won && spam.rounds < rounds * 1.2f) problems += "spamming the strongest spell is nearly as good (${spam.rounds} vs $rounds rounds)"
 
-                rows += Row(route, b.encounterId, kind, rounds, margin, wins.size / 3f, support,
+                rows += Row(route, b.encounterId, kind, hpIn, rounds, margin, wins.size / 3f, support,
                     lazy.won, lazy.safetyMargin, bold.won, bold.safetyMargin, spam.rounds, spam.won, story.won, stuck, problems)
             }
         }
@@ -106,11 +116,11 @@ class BalanceContractTest {
                 "balanced at x${fmt(at)} (difficulty ${balance.difficulty}); ${failing.size} fight(s) off target, ${unused.size} spell(s) never the best choice" +
                 if (balance.enforce) " [enforced]" else " [report only]")
             appendLine()
-            appendLine(String.format(Locale.US, "%-22s %-40s %-9s %6s %6s %5s %5s %-11s %-11s %-9s %s",
-                "route", "fight", "kind", "rounds", "margin", "win", "supp", "lazy x1.1", "bold x1.8", "spam", "story"))
+            appendLine(String.format(Locale.US, "%-22s %-40s %-9s %5s %6s %6s %5s %5s %-11s %-11s %-9s %s",
+                "route", "fight", "kind", "hp in", "rounds", "margin", "win", "supp", "lazy x1.1", "bold x1.8", "spam", "story"))
             rows.forEach { r ->
-                appendLine(String.format(Locale.US, "%-22s %-40s %-9s %6d %6s %4d%% %4d%% %-11s %-11s %-9s %s",
-                    r.route.take(22), r.encounterId.take(40), r.kind.label, r.rounds, fmt(r.margin), (r.winRate * 100).toInt(), (r.support * 100).toInt(),
+                appendLine(String.format(Locale.US, "%-22s %-40s %-9s %4d%% %6d %6s %4d%% %4d%% %-11s %-11s %-9s %s",
+                    r.route.take(22), r.encounterId.take(40), r.kind.label, (r.hpIn * 100).toInt(), r.rounds, fmt(r.margin), (r.winRate * 100).toInt(), (r.support * 100).toInt(),
                     (if (r.lazyWon) "won " else "lost ") + fmt(r.lazyMargin), (if (r.boldWon) "won " else "lost ") + fmt(r.boldMargin),
                     (if (r.spamWon) "won " else "lost ") + r.spamRounds, if (r.storyModeWon) "won" else "LOST"))
                 r.problems.forEach { appendLine("    - $it") }

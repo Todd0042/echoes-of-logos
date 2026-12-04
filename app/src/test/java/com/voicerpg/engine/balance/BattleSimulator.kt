@@ -9,6 +9,7 @@ import com.voicerpg.engine.engine.NoveltyCache
 import com.voicerpg.engine.engine.ResonanceEngine
 import com.voicerpg.engine.model.CombatPhase
 import com.voicerpg.engine.model.EncounterDefinition
+import com.voicerpg.engine.model.PartyMember
 import com.voicerpg.engine.model.PlayerCustomization
 import com.voicerpg.engine.model.SavedCharacterStats
 import com.voicerpg.engine.viewmodel.CombatViewModel
@@ -32,7 +33,9 @@ object BattleSimulator {
         val encounter: EncounterDefinition,
         val player: PlayerCustomization,
         val flags: Map<String, Boolean>,
-        val partyStats: List<SavedCharacterStats>
+        val partyStats: List<SavedCharacterStats>,
+        /** What the party already knows of enemy weaknesses (the game's bestiary, carried from fight to fight). */
+        val bestiary: Map<String, Set<String>> = emptyMap()
     )
 
     data class FightResult(
@@ -41,6 +44,8 @@ object BattleSimulator {
         /** Rounds of the battle (everyone alive acting once is a round). */
         val rounds: Int,
         val partyMaxHp: Int,
+        /** The party's HP as the fight started: less than [partyMaxHp] when it carries damage from earlier fights. */
+        val partyStartHp: Int = partyMaxHp,
         val enemyMaxHp: Int,
         /** All damage the party took, healed or not. */
         val damageTaken: Int,
@@ -51,10 +56,17 @@ object BattleSimulator {
         val falls: Int,
         val spellsUsed: Set<String>,
         /** Party members who fell before they had a single turn (the player never got to act for them). */
-        val fellBeforeActing: List<String> = emptyList()
+        val fellBeforeActing: List<String> = emptyList(),
+        /** The fighters as the fight ended (what the story keeps: PartyProgression.afterBattle). */
+        val party: List<PartyMember> = emptyList(),
+        /** The bestiary as the fight ended. */
+        val bestiary: Map<String, Set<String>> = emptyMap()
     ) {
-        /** How many times over the party could have absorbed what it took: (rounds to wipe) / (rounds to win). */
-        val safetyMargin: Float get() = if (damageTaken <= 0) 99f else partyMaxHp.toFloat() / damageTaken
+        /**
+         * How many times over the party could have absorbed what it took, from the HP it walked in with:
+         * (rounds to wipe) / (rounds to win).
+         */
+        val safetyMargin: Float get() = if (damageTaken <= 0) 99f else partyStartHp.toFloat() / damageTaken
         val supportShare: Float get() = if (partyActions == 0) 0f else supportActions.toFloat() / partyActions
     }
 
@@ -93,13 +105,16 @@ object BattleSimulator {
             vm.setPureStoryMode(true)
             vm.configureAutoPlay(policy, resonance)
             vm.difficultyOverride = difficulty
+            // As MainActivity starts a story fight.
             vm.applyStoryFlags(setup.flags)
             vm.applyPlayerCustomization(setup.player, setup.partyStats)
+            vm.applyBestiary(setup.bestiary)
             vm.applySavedStats(setup.partyStats)
             vm.startEncounter(setup.encounter)
             scope.testScheduler.runCurrent()
 
             val partyMaxHp = vm.state.value.party.filter { !it.isGhost }.sumOf { it.maxHp }
+            val partyStartHp = vm.state.value.party.filter { !it.isGhost }.sumOf { it.currentHp }
             val enemyMaxHp = vm.state.value.enemies.sumOf { it.maxHp }
             val alive = vm.state.value.party.associate { it.id to it.isAlive }.toMutableMap()
             var falls = 0
@@ -123,13 +138,16 @@ object BattleSimulator {
                 won = state.phase == CombatPhase.BATTLE_WON,
                 rounds = state.roundNumber,
                 partyMaxHp = partyMaxHp,
+                partyStartHp = partyStartHp,
                 enemyMaxHp = enemyMaxHp,
                 damageTaken = damageTaken,
                 partyActions = actions,
                 supportActions = support,
                 falls = falls,
                 spellsUsed = used,
-                fellBeforeActing = fellEarly.distinct()
+                fellBeforeActing = fellEarly.distinct(),
+                party = state.party,
+                bestiary = state.bestiaryWeaknesses
             )
         } finally {
             cueJob.cancel()

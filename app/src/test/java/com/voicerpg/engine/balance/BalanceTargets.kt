@@ -24,7 +24,12 @@ object BalanceTargets {
     }
 
     /** A story fight on a route, ready to simulate. */
-    data class RouteFight(val route: String, val encounterId: String, val kind: Kind, val setup: BattleSimulator.FightSetup)
+    data class RouteFight(
+        val route: String, val encounterId: String, val kind: Kind,
+        /** The fight at full strength (a new game's party with what the story has given it): see [RouteChain] for the real one. */
+        val setup: BattleSimulator.FightSetup,
+        val battle: StoryRouteWalker.RouteBattle
+    )
 
     /** Every story fight on every route, classified by where it falls on its route (early/mid/late, boss, finale). */
     fun routeFights(): List<RouteFight> = StoryRouteWalker.routes().flatMap { route ->
@@ -41,7 +46,7 @@ object BalanceTargets {
                 b.progress < 0.66f -> Kind.MID
                 else -> Kind.LATE
             }
-            RouteFight(route.label, b.encounterId, kind, BattleSimulator.FightSetup(encounter, b.player, b.flags, b.partyStats))
+            RouteFight(route.label, b.encounterId, kind, BattleSimulator.FightSetup(encounter, b.player, b.flags, b.partyStats), b)
         }
     }
 }
