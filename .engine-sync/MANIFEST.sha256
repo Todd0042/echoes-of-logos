@@ -18,7 +18,7 @@ e41502dd5f66416e0135d26417c734b9664029d054af974c625f975430eda387  app/src/main/j
 de15b811274b10531bb822469d289ed571f272046b572b66ad79ca8a755db0a2  app/src/main/java/com/voicerpg/engine/audio/SfxManager.kt
 441d4e1b8218fb2b821c3713f5fd136535b647c915d4cbed92bcd5a317ebceab  app/src/main/java/com/voicerpg/engine/audio/SpeechManager.kt
 769b6c23dc885b8a3db62425749080869631e9f9a287469fdd382cfae68109ad  app/src/main/java/com/voicerpg/engine/combat/AffinityTable.kt
-706439ab38dfdfc1896ec4453f6416c40b87c2ab9c4ade4a253e400014565b40  app/src/main/java/com/voicerpg/engine/combat/AutoPlayer.kt
+8ff8349995114681c4b2a32a4edc335cf3e41656b8d81cb60cd9c48221e69661  app/src/main/java/com/voicerpg/engine/combat/AutoPlayer.kt
 5a10a8cc73f12feec4782bf87c9685a701a96bfb8192e35b518d0c82b79136f6  app/src/main/java/com/voicerpg/engine/combat/BattleCue.kt
 33ab3c99040f49b1bdd0780f0c58fb635a648e9c9b388ae47ba4523284d39df6  app/src/main/java/com/voicerpg/engine/combat/CombatEnums.kt
 c096c30c2dfe0f3cf9835d8ed6f8eac1c2cd5a46a55b17abe1ba18cd6c5ed795  app/src/main/java/com/voicerpg/engine/combat/CombatTiming.kt
@@ -121,7 +121,7 @@ c070e575d7e8c223293eabe11e03c4cbe55dad0483890599a83955b7e34465ac  app/src/main/j
 11a5fb11c4ac34692952f08e010fc7ddd2a0fe77fc5ddee954e182f37dd09d23  app/src/main/java/com/voicerpg/engine/ui/tutorial/TutorialBattleScreen.kt
 d770a41db7567a9b49e97771d348ede75b9c11e24b97809fd7a3b91addede342  app/src/main/java/com/voicerpg/engine/ui/vfx/ParticleEmitter.kt
 adcb0d4743f59a2c91238766c989772ac32fa7e5cbaa9909d955a4fddc8073e0  app/src/main/java/com/voicerpg/engine/ui/vfx/SpellVfxEngine.kt
-a9086ab375dcfc4cacabe4241f5a8a9e1c6af35fc3b2afc0922ad5e7ef3b77f2  app/src/main/java/com/voicerpg/engine/viewmodel/CombatViewModel.kt
+8e043bb49e9136b56d866e88fcf7d059776ff54fd3cea2dd9cbb469491bd6b8e  app/src/main/java/com/voicerpg/engine/viewmodel/CombatViewModel.kt
 157bda2c08f0d5315d0211f0d48616e2a9d5c3899d40b3736a3576d67a3f912b  app/src/main/java/com/voicerpg/engine/viewmodel/StoryViewModel.kt
 0cdb29131abcdfbc1a6a42c0d96ac80370506a87679db8961ae7f7ebab710736  app/src/main/java/com/voicerpg/engine/viewmodel/TutorialBattleViewModel.kt
 f9f7261014ac8384862f3583a1dc0d1a0745edd6d21773ffc91e7c04812931c3  app/src/test/fixtures/template-pack/game/characters/hero.json
@@ -184,6 +184,7 @@ b63f7ff509c61a39a25fc7c2c761f9e92c4ee3d00f26be84560475eb958b33e8  app/src/test/j
 bd6dbc23778e907bdfb274a90c094c15c9f287291f941d4c6483873d041a9e4d  app/src/test/java/com/voicerpg/engine/balance/RouteChainTest.kt
 a1c6107a717dc39289ba7cb84834f77b1637cd857da55cf55d2007b26b094966  app/src/test/java/com/voicerpg/engine/balance/SimulatedHeroParityTest.kt
 596ba966a6e2ff2033525992d35e9418eb75682a93e6e17126db0590f8d96445  app/src/test/java/com/voicerpg/engine/combat/ArmorLightningAndStunsTest.kt
+15b81f429eb0ea338a18688325e04a8027f99c8787ff8056a6a72c8c39847a3e  app/src/test/java/com/voicerpg/engine/combat/AutoPlayerExploreTest.kt
 1e0a3bef6331334c9d2dbd2f232e727c7432eacf111972875d2afd1230203f2a  app/src/test/java/com/voicerpg/engine/combat/AutoPlayerLifestealTest.kt
 48a72ddce6d4328707dac091dbe3c6f163fed4a755b5475eac5657251db8721e  app/src/test/java/com/voicerpg/engine/combat/BalanceHarnessTest.kt
 36b0ac1437cbb8610e175635372c31d4f39d556818523af04e3dc8b3b3d25373  app/src/test/java/com/voicerpg/engine/combat/BattleAudioTest.kt

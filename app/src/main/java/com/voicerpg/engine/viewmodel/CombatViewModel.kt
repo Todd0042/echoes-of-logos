@@ -187,6 +187,9 @@ class CombatViewModel(
     private var encounterEndLine = ""
     var onBestiaryUpdated: ((Map<String, Set<String>>) -> Unit)? = null
 
+    /** The schools the party has hit each kind of enemy with this fight (an auto-played hero tries new ones). */
+    private val schoolsTried = mutableMapOf<String, MutableSet<String>>()
+
     fun applyBestiary(weaknesses: Map<String, Set<String>>) {
         val normalized = weaknesses.mapValues { (_, v) -> v.map { it.uppercase() }.toSet() }
         _state.update { it.copy(bestiaryWeaknesses = normalized) }
@@ -1472,7 +1475,8 @@ class CombatViewModel(
             party = _state.value.party,
             enemies = _state.value.enemies,
             knownWeak = { enemy -> _state.value.bestiaryWeaknesses[enemy.bestiaryKey].orEmpty() },
-            usesMana = GameContent.usesMana
+            usesMana = GameContent.usesMana,
+            tried = { enemy -> schoolsTried[enemy.bestiaryKey].orEmpty() }
         ) ?: return null
         autoActionListener?.invoke(hero, choice.spell)
         submitTypedChant(choice.chant)
@@ -2420,6 +2424,7 @@ class CombatViewModel(
             HitOutcome(enemy, effectiveDamage, strike.affinity, landed)
         }
         val totalDamage = hits.sumOf { it.damage }
+        hits.forEach { schoolsTried.getOrPut(it.enemy.bestiaryKey) { mutableSetOf() } += school.name }
 
         val discovered = hits.filter { it.affinity >= WEAKNESS_AFFINITY }.map { it.enemy.bestiaryKey }
         if (discovered.isNotEmpty()) {
@@ -2708,6 +2713,7 @@ class CombatViewModel(
         resonanceEngine.noveltyCache.clear()
         _combatantPositions.clear()
         turnsTakenInRound = 0
+        schoolsTried.clear()
         lastActedHeroId = null
         lastActedFaction = CombatantFaction.NONE
         streak = 0

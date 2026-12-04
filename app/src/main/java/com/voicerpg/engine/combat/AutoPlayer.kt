@@ -10,7 +10,8 @@ import com.voicerpg.engine.model.Spell
  *  - [FASTEST]: Pure Story Mode. The most damage this turn (known weaknesses, area spells on groups); a heal only
  *    to stop a fighter falling.
  *  - [SENSIBLE]: a player who pays attention. Reads known weaknesses and groups, heals and restores mana when it
- *    matters, otherwise attacks (a lifesteal attack when its healing is worth it). The difficulty targets are measured with this player.
+ *    matters, otherwise attacks (a lifesteal attack when its healing is worth it); with no weakness known, tries
+ *    schools it hasn't used on these enemies yet. The difficulty targets are measured with this player.
  *  - [SPAM]: a player who always says their highest-power spell. Fights should be clearly worse for them.
  */
 enum class AutoPolicy { FASTEST, SENSIBLE, SPAM }
@@ -30,7 +31,9 @@ object AutoPlayer {
         party: List<PartyMember>,
         enemies: List<Enemy>,
         knownWeak: (Enemy) -> Set<String>,
-        usesMana: Boolean
+        usesMana: Boolean,
+        /** The schools already tried on an enemy this fight (a sensible player tries the others to find a weakness). */
+        tried: (Enemy) -> Set<String> = { emptySet() }
     ): Choice? {
         val foes = enemies.filter { it.isAlive }
         val allies = party.filter { it.isAlive && !it.isGhost }
@@ -81,6 +84,15 @@ object AutoPlayer {
         }.maxByOrNull(::value)
         val solo = allies.size <= 1
 
+        // Looking for a weakness: when no known weakness pays off, a nearly-as-strong attack of a school not yet tried
+        // on these enemies this fight (what a player does with a new foe; a hit on a weakness enters the bestiary).
+        fun explore(): Spell? {
+            val best = attacks.maxByOrNull(::value) ?: return null
+            if (foes.any { f -> attacks.any { mult(it, f) > 1f } }) return null
+            return attacks.filter { s -> value(s) >= value(best) * 0.85 && foes.any { f -> s.school.name !in tried(f) } }
+                .maxByOrNull(::value)
+        }
+
         if (!canAttack) {
             // A support fighter: heal whoever needs it, otherwise any useful non-attack.
             return healChoice(0.7f)
@@ -98,6 +110,7 @@ object AutoPlayer {
                 finisher?.let(::attack)
                     ?: healChoice(0.4f)
                     ?: restoreChoice()
+                    ?: explore()?.let(::attack)
                     ?: attacks.maxByOrNull(::value)?.let(::attack)
             AutoPolicy.SPAM ->
                 restoreChoice()
