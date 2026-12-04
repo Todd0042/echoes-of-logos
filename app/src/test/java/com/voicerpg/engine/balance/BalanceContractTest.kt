@@ -71,6 +71,9 @@ class BalanceContractTest {
                 if (wins.size < 2) problems += "the sensible player at x${fmt(at)} won ${wins.size}/3"
                 if (support > 0.34f) problems += "${(support * 100).toInt()}% of turns spent healing or restoring (max 34%)"
                 if (!story.won) problems += "Pure Story Mode lost"
+                // Win rate alone misses a fight that can kill a hero before the player gets a turn (plan-6edac69d).
+                val earlyFalls = (sensible + lazy + bold + spam + story).flatMap { it.fellBeforeActing }.distinct()
+                if (earlyFalls.isNotEmpty()) problems += "${earlyFalls.joinToString()} can fall before acting"
                 val late = kind == Kind.LATE || kind == Kind.BOSS_LATE || kind == Kind.FINALE
                 if ((kind == Kind.BOSS_LATE || kind == Kind.FINALE) && lazy.won && lazy.safetyMargin >= 1.0f) problems += "a lazy x1.1 player wins it comfortably"
                 if (kind == Kind.EARLY && !(bold.won && bold.safetyMargin >= 2.0f)) problems += "a bold x1.8 player doesn't win it easily"

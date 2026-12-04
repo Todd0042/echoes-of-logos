@@ -247,19 +247,7 @@ class SaveManager(private val context: Context? = null) {
         selectedRegion: String = ""
     ): GameSaveData {
         val validSlot = sanitizeSlot(slot)
-        val heroClass = com.voicerpg.engine.content.GameContent.classById(customization.heroClassId)
         val manifest = com.voicerpg.engine.content.GameContent.manifest
-
-        val initialHeroStats = SavedCharacterStats(
-            id = "hero",
-            name = customization.name,
-            loreClass = heroClass.title,
-            currentHp = heroClass.startingHp,
-            maxHp = heroClass.startingHp,
-            currentMp = heroClass.startingMp,
-            maxMp = heroClass.startingMp,
-            speed = heroClass.startingSpeed
-        )
 
         val trackDef = manifest.campaignTracks.firstOrNull { it.id == customization.campaignTrackId }
         val initialSceneId = trackDef?.startSceneId?.ifBlank { null } ?: manifest.initialSceneId
@@ -271,10 +259,7 @@ class SaveManager(private val context: Context? = null) {
             currentNodeId = initialNodeId,
             decisionsMade = emptyList(),
             // A track told by one of the game's characters starts with that character instead of the class hero.
-            partyStats = listOf(
-                customization.protagonistCharacterId?.let { com.voicerpg.engine.content.GameContent.characterById(it)?.toSavedStats() }
-                    ?: initialHeroStats
-            ),
+            partyStats = listOf(customization.newGameHeroStats()),
             defeatedEncounters = emptyList(),
             unlockedCompanions = listOf("hero"),
             achievements = listOf(manifest.startingAchievementId),

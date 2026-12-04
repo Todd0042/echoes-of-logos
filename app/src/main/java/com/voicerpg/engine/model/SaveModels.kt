@@ -92,6 +92,15 @@ data class PlayerCustomization(
         get() = (heroCharacterId as String?)?.ifBlank { null }
 
     val heroClass get() = GameContent.classById(heroClassId)
+
+    /**
+     * The hero's stats in a new game: the track's character if one tells it, else the class hero. A new save
+     * (SaveManager) and the balance simulator (StoryRouteWalker) both read this, so fights are tuned for the hero
+     * the player actually gets.
+     */
+    fun newGameHeroStats(): SavedCharacterStats =
+        protagonistCharacterId?.let { GameContent.characterById(it)?.toSavedStats() }
+            ?: SavedCharacterStats.forClassHero(name, heroClass)
 }
 
 data class SavedCharacterStats(
@@ -105,6 +114,19 @@ data class SavedCharacterStats(
     val speed: Int
 ) {
     companion object {
+        /** A class hero at full strength: the class's starting HP, MP and speed. */
+        fun forClassHero(name: String, heroClass: com.voicerpg.engine.content.HeroClassDef): SavedCharacterStats =
+            SavedCharacterStats(
+                id = "hero",
+                name = name,
+                loreClass = heroClass.title,
+                currentHp = heroClass.startingHp,
+                maxHp = heroClass.startingHp,
+                currentMp = heroClass.startingMp,
+                maxMp = heroClass.startingMp,
+                speed = heroClass.startingSpeed
+            )
+
         fun fromPartyMember(member: PartyMember): SavedCharacterStats {
             return SavedCharacterStats(
                 id = member.id,

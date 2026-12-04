@@ -21,7 +21,7 @@ class BalanceTunerTest {
 
     data class Tuning(val kind: String, val hpScale: Float, val attackScale: Float, val rounds: Int, val margin: Float, val winRate: Float)
 
-    private data class Eval(val rounds: Int, val margin: Float, val winRate: Float, val support: Float = 0f)
+    private data class Eval(val rounds: Int, val margin: Float, val winRate: Float, val support: Float = 0f, val fellBeforeActing: Boolean = false)
 
     private fun scaled(setup: BattleSimulator.FightSetup, hp: Float, attack: Float): BattleSimulator.FightSetup =
         setup.copy(encounter = setup.encounter.copy(enemies = setup.encounter.enemies.map { e ->
@@ -44,7 +44,8 @@ class BalanceTunerTest {
         val wins = runs.filter { it.won }
         val rounds = (wins.ifEmpty { runs }).map { it.rounds }.sorted().let { it[it.size / 2] }
         val margin = runs.map { it.safetyMargin }.sorted().let { it[it.size / 2] }
-        return Eval(rounds, margin, wins.size.toFloat() / runs.size, runs.map { it.supportShare }.average().toFloat())
+        return Eval(rounds, margin, wins.size.toFloat() / runs.size, runs.map { it.supportShare }.average().toFloat(),
+            runs.any { it.fellBeforeActing.isNotEmpty() })
     }
 
     @Test
@@ -69,12 +70,14 @@ class BalanceTunerTest {
                 e = evaluate(setups, hp, attack, at)
                 // The sensible player must still win: ease off the attack until they do.
                 var guard = 0
-                // ... and without spending more than about a third of its turns healing (no heal loops).
-                while ((e.winRate < 0.67f || e.support > 0.3f) && attack > 0.3f && guard++ < 6) {
+                // ... without spending more than about a third of its turns healing (no heal loops), and no hero may
+                // fall before the player has had a turn for them.
+                while ((e.winRate < 0.67f || e.support > 0.3f || e.fellBeforeActing) && attack > 0.3f && guard++ < 6) {
                     attack *= 0.85f
                     e = evaluate(setups, hp, attack, at)
                 }
             }
+            if (e.fellBeforeActing) println("  ! $id: a hero can still fall before acting (attack floor reached); fix speed or opening gauges by hand")
             out[id] = Tuning(kind.label, hp, attack, e.rounds, e.margin, e.winRate)
             println(String.format(Locale.US, "%-40s %-9s hp x%.2f attack x%.2f -> %d rounds, margin %.2f, win %d%%",
                 id.take(40), kind.label, hp, attack, e.rounds, e.margin, (e.winRate * 100).toInt()))

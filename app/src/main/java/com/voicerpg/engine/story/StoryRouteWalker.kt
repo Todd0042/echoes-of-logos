@@ -277,38 +277,13 @@ object StoryRouteWalker {
     }
 
     private fun buildPartyStats(player: PlayerCustomization, flags: Map<String, Boolean>): List<SavedCharacterStats> {
-        val party = mutableListOf<SavedCharacterStats>()
-        // A track told by one of the game's characters: that character is the hero, not a class hero beside them.
-        val protagonist = player.protagonistCharacterId?.let { GameContent.characterById(it)?.toSavedStats() }
-        if (protagonist != null) {
-            party += protagonist
-            GameContent.characters.values
-                .filter { it.id != protagonist.id && it.id != "hero" && it.joinWhenFlag != null && flags[it.joinWhenFlag] == true }
-                .forEach { c -> c.toPartyMember()?.let { party += SavedCharacterStats.fromPartyMember(it) } }
-            return party
-        }
-        val heroChar = GameContent.heroCharacter
-        val heroClass = GameContent.classById(player.heroClassId)
-        val heroHp = heroChar?.combat?.maxHp ?: heroClass.startingHp
-        val heroMp = if (GameContent.usesMana) (heroChar?.combat?.maxMp ?: heroClass.startingMp) else 0
-        val heroSpeed = heroChar?.combat?.speed ?: heroClass.startingSpeed
-        party += SavedCharacterStats(
-            id = "hero",
-            name = player.name,
-            loreClass = heroClass.title,
-            currentHp = heroHp,
-            maxHp = heroHp,
-            currentMp = heroMp,
-            maxMp = heroMp,
-            speed = heroSpeed
-        )
+        // The hero a new game starts with (PlayerCustomization.newGameHeroStats, as SaveManager does), so every fight
+        // is simulated with the HP, MP and speed the player really has; a class assigned on the way counts.
+        val hero = player.newGameHeroStats()
+        val party = mutableListOf(hero)
         GameContent.characters.values
-            .filter { it.id != "hero" && it.joinWhenFlag != null && flags[it.joinWhenFlag] == true }
-            .forEach { c ->
-                c.toPartyMember()?.let { m ->
-                    party += SavedCharacterStats.fromPartyMember(m)
-                }
-            }
+            .filter { it.id != hero.id && it.id != "hero" && it.joinWhenFlag != null && flags[it.joinWhenFlag] == true }
+            .forEach { c -> c.toPartyMember()?.let { party += SavedCharacterStats.fromPartyMember(it) } }
         return party
     }
 }

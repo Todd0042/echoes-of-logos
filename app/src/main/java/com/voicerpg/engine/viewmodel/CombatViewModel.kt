@@ -2635,7 +2635,7 @@ class CombatViewModel(
                     currentHp = it.maxHp,
                     currentMp = it.maxMp,
                     stance = CharacterStance.READY,
-                    atbGauge = (Random.nextFloat() * 0.3f + 0.25f)
+                    atbGauge = (random.nextFloat() * 0.3f + 0.25f)
                 )
             }
         } else {

@@ -49,7 +49,9 @@ object BattleSimulator {
         val supportActions: Int,
         /** Times a party member fell. */
         val falls: Int,
-        val spellsUsed: Set<String>
+        val spellsUsed: Set<String>,
+        /** Party members who fell before they had a single turn (the player never got to act for them). */
+        val fellBeforeActing: List<String> = emptyList()
     ) {
         /** How many times over the party could have absorbed what it took: (rounds to wipe) / (rounds to win). */
         val safetyMargin: Float get() = if (damageTaken <= 0) 99f else partyMaxHp.toFloat() / damageTaken
@@ -79,7 +81,10 @@ object BattleSimulator {
         var actions = 0
         var support = 0
         val used = mutableSetOf<String>()
-        vm.autoActionListener = { _, spell ->
+        val acted = mutableSetOf<String>()
+        val fellEarly = mutableListOf<String>()
+        vm.autoActionListener = { member, spell ->
+            acted += member.id
             actions++
             used += spell.id
             if (spell.isHeal || spell.manaRestorePct > 0f) support++
@@ -105,7 +110,10 @@ object BattleSimulator {
                 scope.testScheduler.runCurrent()
                 elapsed += STEP_MS
                 vm.state.value.party.forEach { m ->
-                    if (alive[m.id] == true && !m.isAlive) falls++
+                    if (alive[m.id] == true && !m.isAlive) {
+                        falls++
+                        if (m.id !in acted && !m.isGhost) fellEarly += m.id
+                    }
                     alive[m.id] = m.isAlive
                 }
             }
@@ -120,7 +128,8 @@ object BattleSimulator {
                 partyActions = actions,
                 supportActions = support,
                 falls = falls,
-                spellsUsed = used
+                spellsUsed = used,
+                fellBeforeActing = fellEarly.distinct()
             )
         } finally {
             cueJob.cancel()
