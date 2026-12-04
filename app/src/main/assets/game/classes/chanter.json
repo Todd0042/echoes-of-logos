@@ -3,7 +3,7 @@
   "title": "Chanter",
   "subtitle": "Vocalist of Harmonic Resonances",
   "description": "Uses rhythmic acoustic cadence to manipulate ATB tempo, restore fellowship health, and shatter enemies with harmonic waves.",
-  "startingHp": 220,
+  "startingHp": 250,
   "startingMp": 160,
   "startingSpeed": 65,
   "startingBaseAttack": 18,

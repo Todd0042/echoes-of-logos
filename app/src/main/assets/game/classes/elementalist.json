@@ -3,7 +3,7 @@
   "title": "Elementalist",
   "subtitle": "Master of Primordial Elements",
   "description": "Wields blistering fire, piercing frost, and crackling storm incantations. High magical burst damage.",
-  "startingHp": 240,
+  "startingHp": 260,
   "startingMp": 140,
   "startingSpeed": 70,
   "startingBaseAttack": 22,
