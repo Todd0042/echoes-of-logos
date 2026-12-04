@@ -9,7 +9,8 @@ import kotlin.math.roundToInt
  * Plays a route's story fights in order as one player, the way the game does: the HP and MP a fight leaves are
  * what the next one starts with, after the story's rests and recruits on the way (PartyProgression, as
  * StoryViewModel does); the bestiary carries over; a lost fight is retried from the same state (restartBattle),
- * except in Pure Story Mode, where the story moves on.
+ * except in Pure Story Mode and in a game whose players press on after a defeat (balance.json `onDefeat: pressOn`),
+ * where the story moves on with the beaten party.
  */
 object RouteChain {
 
@@ -52,7 +53,8 @@ object RouteChain {
             val first = BattleSimulator.run(trial, policy, resonance, seed)
             var last = first
             var attempts = 1
-            while (!last.won && policy != AutoPolicy.FASTEST && attempts < MAX_ATTEMPTS) {
+            val pressOn = policy == AutoPolicy.FASTEST || com.voicerpg.engine.content.GameContent.balance.pressOnAfterDefeat
+            while (!last.won && !pressOn && attempts < MAX_ATTEMPTS) {
                 // A retry starts from the same party; what the lost attempt taught the bestiary stays.
                 trial = trial.copy(bestiary = last.bestiary)
                 last = BattleSimulator.run(trial, policy, resonance, seed + 7919 * attempts)

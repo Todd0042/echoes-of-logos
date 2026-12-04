@@ -10,7 +10,7 @@ import com.voicerpg.engine.model.Spell
  *  - [FASTEST]: Pure Story Mode. The most damage this turn (known weaknesses, area spells on groups); a heal only
  *    to stop a fighter falling.
  *  - [SENSIBLE]: a player who pays attention. Reads known weaknesses and groups, heals and restores mana when it
- *    matters, otherwise attacks. The difficulty targets are measured with this player.
+ *    matters, otherwise attacks (a lifesteal attack when its healing is worth it). The difficulty targets are measured with this player.
  *  - [SPAM]: a player who always says their highest-power spell. Fights should be clearly worse for them.
  */
 enum class AutoPolicy { FASTEST, SENSIBLE, SPAM }
@@ -42,9 +42,14 @@ object AutoPlayer {
         val lowest = allies.minByOrNull { it.hpRatio }
 
         fun mult(spell: Spell, enemy: Enemy): Float = if (spell.school.name in knownWeak(enemy)) 2.0f else 1.0f
-        fun value(spell: Spell): Double =
+        fun damage(spell: Spell): Double =
             if (spell.hitsAll) foes.sumOf { (spell.basePower * mult(spell, it)).toDouble() }
             else foes.maxOfOrNull { (spell.basePower * mult(spell, it)).toDouble() } ?: 0.0
+        // A lifesteal attack also heals the caster half the damage it deals, worth as much as the HP they're missing.
+        fun value(spell: Spell): Double {
+            val dealt = damage(spell)
+            return if (spell.lifesteal) dealt + minOf(dealt / 2, (hero.maxHp - hero.currentHp).coerceAtLeast(0).toDouble()) else dealt
+        }
         fun bestTarget(spell: Spell): Enemy? =
             foes.maxWithOrNull(compareBy<Enemy> { mult(spell, it) }.thenBy { -it.currentHp })
         fun attack(spell: Spell): Choice =

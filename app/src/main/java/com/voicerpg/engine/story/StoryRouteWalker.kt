@@ -301,9 +301,10 @@ object StoryRouteWalker {
                     return null
                 }
                 fun isBoss(encounterId: String) = GameContent.encounterById(encounterId)?.enemies?.any { it.isBoss } == true
-                // A rest the hub offers and the party hasn't taken (healPartyOnEnter on the way, before any fight).
+                // A rest the hub offers as a side-trip (a choice with a completion flag, so it comes back to the hub; never
+                // the hub's way out) that the party hasn't taken: healPartyOnEnter on the way, before any fight.
                 fun restsVia(c: com.voicerpg.engine.model.DialogueChoice): Boolean {
-                    if (c.completionFlag != null && flags[c.completionFlag] == true) return false
+                    if (c.completionFlag == null || flags[c.completionFlag] == true) return false
                     var id: String? = c.nextNodeId
                     repeat(6) {
                         val n = GameContent.nodes[id] ?: return false
