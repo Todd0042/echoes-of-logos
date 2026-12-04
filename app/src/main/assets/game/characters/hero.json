@@ -16,7 +16,7 @@
     "speed": 70,
     "defense": 4,
     "avatarTint": "#90CAF9",
-    "startAtb": 0.45,
+    "startAtb": 0.5,
     "spellIds": [
       "fireball",
       "frost_spike",

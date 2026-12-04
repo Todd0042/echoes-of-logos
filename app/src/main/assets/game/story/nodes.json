@@ -186,6 +186,7 @@
     },
     {
       "id": "crossroads_intro",
+      "healPartyOnEnter": "full",
       "speakerId": "narrator",
       "side": "CENTER_NARRATOR",
       "text": "You follow the trail through the ancient pine woods. Ahead, resting against a weathered stone sun-shrine, sits a heavily armored knight. Battered golden plate shines beneath his crimson mantle.",
@@ -568,6 +569,7 @@
     },
     {
       "id": "chapter3_intro",
+      "healPartyOnEnter": "half",
       "speakerId": "narrator",
       "side": "CENTER_NARRATOR",
       "text": "CHAPTER 3: THE ASCENT OF SOLARIA. Leaving the warmth of the camp behind, you and Sir Cedric climb the craggy mountain ridges toward the colossal stone aqueducts of the First Bell Tower. Looming in the morning mist, monumental arches span the gorge, yet the grand portal is choked in pulsing obsidian vines.",
@@ -881,6 +883,7 @@
     },
     {
       "id": "ch4_tower_ascent",
+      "healPartyOnEnter": "half",
       "speakerId": "narrator",
       "side": "CENTER_NARRATOR",
       "text": "Bearing the heavy sun-iron clapper, you and Sir Cedric ascend the grand spiral staircase. Thousands of steps coil upward through the core of the tower until you emerge into the open-air summit \u2014 the high Bell Chamber.",
@@ -1193,6 +1196,7 @@
     },
     {
       "id": "ch5_intro",
+      "healPartyOnEnter": "full",
       "speakerId": "narrator",
       "side": "CENTER_NARRATOR",
       "text": "ACT II: THE SEVERED RESONANCE. Descending the precipitous switchbacks of Solaria, the golden mountain light chokes out into suffocating viridian fog. The air turns cold and heavy with the sulfurous reek of stagnant bogwater. Before you lies the Rotting Marsh, where ancient sunken arches mark the entrance to the Drowned Fane.",
@@ -1348,6 +1352,7 @@
     },
     {
       "id": "ch6_intro",
+      "healPartyOnEnter": "half",
       "speakerId": "narrator",
       "side": "CENTER_NARRATOR",
       "text": "Dawn pierces the swamp canopy in shafts of shimmering emerald radiance. The sacred waters surrounding the colossal Weeping Willow ripple with quiet power. Lyra stands tall, her verdant tunic buckled and her staff crowned with freshly bloomed white jasmine blossoms.",
@@ -1555,6 +1560,7 @@
     },
     {
       "id": "ch7_intro",
+      "healPartyOnEnter": "half",
       "speakerId": "narrator",
       "side": "CENTER_NARRATOR",
       "text": "Morning light filters through the emerald canopy above the cleansed Weeping Willow pool. The Veridian Chime hangs suspended over the crystal water, its jade surface etched with sleeping botanical runes. Lyra unclasps her botanical tuning fork, its polished heartwood trembling with natural resonance.",
@@ -1802,6 +1808,7 @@
     },
     {
       "id": "ch8_intro",
+      "healPartyOnEnter": "half",
       "speakerId": "narrator",
       "side": "CENTER_NARRATOR",
       "text": "Freezing winds whistle through the razor-sharp obsidian pillars of the Shadowed Crags. Purple mountain mist snakes across the trail. Following the midnight stalker's advice, the fellowship ascends along the narrow upper cliff ledge.",
@@ -2050,6 +2057,7 @@
     },
     {
       "id": "ch9_intro",
+      "healPartyOnEnter": "full",
       "speakerId": "narrator",
       "side": "CENTER_NARRATOR",
       "text": "Cold marble echoes beneath your boots. The Mausoleum of the Sun lies buried beneath the forgotten foundations of Sol-Aethel. Shattered statues of knights kneel before weeping golden sunburst banners.",
@@ -2451,6 +2459,7 @@
     },
     {
       "id": "ch10_intro",
+      "healPartyOnEnter": "half",
       "speakerId": "narrator",
       "side": "CENTER_NARRATOR",
       "text": "The fellowship arrives in the secluded sunken glade of the Emerald Choir. Massive ancient redwoods loom overhead, completely motionless. Dozens of singing dryads stand petrified in obsidian around a bubbling black spring.",
@@ -2845,6 +2854,7 @@
     },
     {
       "id": "ch11_intro",
+      "healPartyOnEnter": "half",
       "speakerId": "narrator",
       "side": "CENTER_NARRATOR",
       "text": "The Blind Gorge is a labyrinth of razor obsidian slabs and subterranean thermal vents. An oppressive silence hangs in the air, muffled by dark alchemical smog.",
@@ -3302,6 +3312,7 @@
     },
     {
       "id": "ch12_intro",
+      "healPartyOnEnter": "half",
       "speakerId": "narrator",
       "side": "CENTER_NARRATOR",
       "text": "The Clockwork Bastion rises like an iron mountain into the clouds. Colossal brass gears groan with mechanical rhythm as pressurized steam vents roar along the parapets. At the pinnacle hangs the Third Great Bell: The Resonant Bastion!",
@@ -3555,6 +3566,7 @@
     },
     {
       "id": "ch13_intro",
+      "healPartyOnEnter": "full",
       "speakerId": "narrator",
       "side": "CENTER_NARRATOR",
       "text": "High above the cloudline on the floating plateau of Sol-Aethel, the Silent Citadel looms in terrifying majesty. Monolithic battlements of black glass reflect the eerie silence of the capital. The Great Gates are bolted shut with obsidian sorcery.",
@@ -3956,6 +3968,7 @@
     },
     {
       "id": "ch14_intro",
+      "healPartyOnEnter": "half",
       "speakerId": "narrator",
       "side": "CENTER_NARRATOR",
       "text": "A vast sunken lake of pitch-black liquid silence stretches beneath a weeping starlight dome. Ripples move across the dark pool in complete, eerie noiselessness. Swirling voice motes struggle beneath the surface, trapped like captive stars.",
@@ -4289,6 +4302,7 @@
     },
     {
       "id": "ch15_intro",
+      "healPartyOnEnter": "half",
       "speakerId": "narrator",
       "side": "CENTER_NARRATOR",
       "text": "You ascend a stairway made of solidified harmonic light suspended between the clouds and stars. The four Great Bell Towers of Aethelgard form a colossal cross of gold, jade, and iron below you. Ahead stands the Celestial Belfry.",
@@ -4620,6 +4634,7 @@
     },
     {
       "id": "ch16_intro",
+      "healPartyOnEnter": "half",
       "speakerId": "narrator",
       "side": "CENTER_NARRATOR",
       "text": "The pinnacle of the Spire of Echoes touches the outer rim of the cosmos. High above hangs the Fourth Great Bell\u2014The Bell of Eternity\u2014cast from star-metal and meteoric glass. Grand Inquisitor Malakor stands beneath it, his filigree muzzle mask gleaming beneath cold crimson eyes.",

@@ -21,7 +21,7 @@
     "speed": 65,
     "defense": 4,
     "avatarTint": "#A5D6A7",
-    "startAtb": 0.35,
+    "startAtb": 0.5,
     "spellIds": [
       "soothing_rain",
       "bloom_renewal",

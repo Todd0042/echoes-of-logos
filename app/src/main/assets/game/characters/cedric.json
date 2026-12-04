@@ -22,7 +22,7 @@
     "speed": 55,
     "defense": 8,
     "avatarTint": "#FFD54F",
-    "startAtb": 0.3,
+    "startAtb": 0.5,
     "spellIds": [
       "holy_smite",
       "lay_on_hands",
