@@ -1303,7 +1303,7 @@
           "name": "Drowned Husk I",
           "subtitle": "Vanguard",
           "hp": 1093,
-          "attack": 62,
+          "attack": 53,
           "speed": 46,
           "isTargeted": false,
           "atbGauge": 0.2
@@ -1314,7 +1314,7 @@
           "name": "Drowned Husk II",
           "subtitle": "Vanguard",
           "hp": 1093,
-          "attack": 62,
+          "attack": 53,
           "speed": 48,
           "isTargeted": false,
           "atbGauge": 0.25
@@ -1325,7 +1325,7 @@
           "name": "Shrine Grasper",
           "subtitle": "Sniper",
           "hp": 862,
-          "attack": 57,
+          "attack": 48,
           "speed": 62,
           "isTargeted": true,
           "atbGauge": 0.35
@@ -1351,7 +1351,7 @@
           "name": "Umbral Leech I",
           "subtitle": "Vanguard",
           "hp": 583,
-          "attack": 35,
+          "attack": 31,
           "speed": 40,
           "isTargeted": false,
           "atbGauge": 0.15
@@ -1362,7 +1362,7 @@
           "name": "Umbral Leech II",
           "subtitle": "Vanguard",
           "hp": 583,
-          "attack": 35,
+          "attack": 31,
           "speed": 42,
           "isTargeted": false,
           "atbGauge": 0.2
@@ -1373,7 +1373,7 @@
           "name": "Chorus Leech",
           "subtitle": "Sniper",
           "hp": 481,
-          "attack": 38,
+          "attack": 33,
           "speed": 60,
           "isTargeted": true,
           "atbGauge": 0.3
@@ -1384,7 +1384,7 @@
           "name": "Mote Drinker",
           "subtitle": "Occultist",
           "hp": 515,
-          "attack": 33,
+          "attack": 29,
           "speed": 54,
           "isTargeted": false,
           "atbGauge": 0.25
@@ -1587,7 +1587,7 @@
           "name": "Nullifier Warden I",
           "subtitle": "Vanguard",
           "hp": 517,
-          "attack": 51,
+          "attack": 43,
           "speed": 48,
           "isTargeted": false,
           "atbGauge": 0.2
@@ -1598,7 +1598,7 @@
           "name": "Nullifier Warden II",
           "subtitle": "Vanguard",
           "hp": 517,
-          "attack": 51,
+          "attack": 43,
           "speed": 46,
           "isTargeted": false,
           "atbGauge": 0.25
@@ -1609,7 +1609,7 @@
           "name": "Nullifier Sibilant",
           "subtitle": "Sniper",
           "hp": 409,
-          "attack": 47,
+          "attack": 40,
           "speed": 64,
           "isTargeted": true,
           "atbGauge": 0.35
@@ -1620,7 +1620,7 @@
           "name": "Vestibule Archivist",
           "subtitle": "Occultist",
           "hp": 463,
-          "attack": 44,
+          "attack": 37,
           "speed": 56,
           "isTargeted": false,
           "atbGauge": 0.3
